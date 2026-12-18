@@ -1,14 +1,18 @@
 // REPOSITORIO de reseñas · MongoDB
-// Es el ÚNICO archivo que usa el modelo Review: la sintaxis de MongoDB ($in, sort, skip, limit) solo se escribe aquí.
+// Es el único archivo que usa el modelo Review.
 const Review = require("../models/review");
 
-// TODO P2.1 · create(data): crea la reseña · findByBooking(bookingId): busca la reseña de una reserva (o null)
-const create = async (data) => null;
-const findByBooking = async (bookingId) => null;
+// Crear una reseña
+const create = async (data) => {
+  return await Review.create(data);
+};
 
-// TODO P3.1 · findPageByTour(tourId, { sortField, sortOrder, skip, limit }): filtra por tour → ordena → salta → limita,
-//     sin __v ni userId. Si se ordena por rating, desempate con _id (orden estable entre páginas)
-// TODO P3.2 · countByTour(tourId): cuenta con el MISMO filtro (para calcular las páginas)
+// Buscar una reseña por el ID de la reserva
+const findByBooking = async (bookingId) => {
+  return await Review.findOne({ bookingId });
+};
+
+// P3: se completará en la siguiente parte
 const findPageByTour = async (tourId, options) => [];
 const countByTour = async (tourId) => 0;
 
